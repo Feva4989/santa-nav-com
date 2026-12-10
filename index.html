@@ -1,36 +1,106 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10251e"><title>Santa NAV-COM</title>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10271f"><title>Santa NAV-COM | Team Terminal</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1b14;--panel:#142b20;--line:#42634d;--gold:#f3c969;--cream:#fff6df;--green:#83dda0;--red:#e66b5d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#23533a,#091711 65%);color:var(--cream);font:16px system-ui,sans-serif;min-height:100vh}header{text-align:center;padding:22px 12px 16px;background:#07130dcc;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:800}h1{font-size:clamp(28px,8vw,42px);margin:7px 0}.sub,.muted{color:#b9cabb;font-size:13px}.wrap{max-width:720px;margin:auto;padding:14px 12px 40px}.alert,.card,.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.alert{background:#492321;border-color:#a94c4c}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{margin:0}.stat small{display:block;color:#b9cabb;font-size:10px;letter-spacing:1px}.stat b{font-size:24px;color:var(--gold)}.track{height:9px;background:#06120b;border-radius:9px;overflow:hidden;margin-top:8px}.fill{height:100%;width:0;background:linear-gradient(90deg,#45a96d,#d1e98b)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.module,.choice,button{font:inherit;cursor:pointer}.module,.choice{background:#102319;border:1px solid var(--line);border-radius:11px;color:var(--cream);padding:13px;text-align:left;width:100%}.module{min-height:96px}.module b{display:block;margin:5px 0}.module small{color:#b9cabb}.module.done{border-color:var(--green)}.module.done small{color:var(--green)}button.primary,button.secondary,button.danger{border:0;border-radius:10px;padding:12px 15px;font-weight:800;min-height:44px}.primary{background:var(--gold);color:#1b2418}.secondary{background:#244333;color:white;border:1px solid var(--line)!important}.danger{background:#963c35;color:white}.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1}.hidden{display:none!important}#challenge{display:none}#challenge.active{display:block}input,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #63816b;background:#07140d;color:white;font:inherit;font-size:16px;margin-top:8px}.choice{display:block;margin:7px 0}.choice.selected{border-color:var(--gold);background:#3a3420}.feedback{min-height:24px;margin-top:10px;font-weight:700}.good{color:var(--green)}.bad{color:#ff9b8d}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;align-items:center;justify-content:center;padding:14px}.modal.show{display:flex}.modalbox{background:var(--panel);border:1px solid var(--gold);border-radius:15px;padding:17px;width:min(100%,500px);max-height:90vh;overflow:auto}.final{text-align:center;border:1px solid var(--gold);border-radius:14px;padding:18px;background:#342c18}.final h2{color:var(--gold)}footer{text-align:center;color:#91a997;font-size:11px;padding:20px}@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
-</style></head><body>
-<header ondblclick="staffLogin()"><div>✦ ❄ ✦ ❄ ✦</div><div class="eyebrow">NORTH POLE EMERGENCY NETWORK</div><h1>🎅 SANTA NAV-COM</h1><div class="sub">Sleigh Navigation & Delivery Control • TEAM TERMINAL</div></header>
-<main class="wrap"><div class="alert">⚠️ <div><b>CRITICAL SYSTEM FAILURE</b><div class="muted">Grinch intrusion detected. Navigation data corrupted. Restore all systems to locate Rudolph.</div></div></div>
-<div class="stats"><div class="stat"><small>MISSION COUNTDOWN</small><b id="timer">25:00</b></div><div class="stat"><small>SYSTEMS RESTORED</small><b id="count">0 / 4</b></div></div>
-<section class="card"><div class="muted">CHRISTMAS RECOVERY PROGRESS <b id="pct">0%</b></div><div class="track"><div class="fill" id="bar"></div></div></section>
-<section id="home"><div class="card"><h2>📡 Mission briefing</h2><p class="muted">Cadets: the Grinch has hacked Santa's navigation network. Repair all four systems. Complete each challenge to restore the sleigh's navigation and recover Rudolph's tracking signal.</p><div class="grid" id="modules"></div><div class="actions"><button class="secondary" onclick="grinch()">🎄 Grinch interference</button><button class="secondary" onclick="help()">How to play</button></div></div><div id="final" class="final hidden"><div style="font-size:42px">🦌✨</div><h2>RUDOLPH SIGNAL RESTORED!</h2><p id="finalText">All navigation systems are online. Proceed to the final recovery mission.</p><b>MISSION STATUS: READY FOR RUDOLPH RECOVERY</b></div></section>
-<section id="challenge" class="card"><button class="secondary" onclick="home()">← Dashboard</button><div class="eyebrow" id="num"></div><h2 id="title"></h2><p class="muted" id="intro"></p><div id="question"></div><div id="feedback" class="feedback"></div><div class="actions"><button class="primary" id="submit" onclick="check()">SUBMIT REPAIR</button><button class="secondary" onclick="hint()">HINT</button></div></section><footer>TOP SECRET • NORTH POLE OPERATIONS • NAV-COM v1.0</footer></main>
-<div class="modal" id="modal"><div class="modalbox" id="modalbox"></div></div>
+:root{color-scheme:dark;--bg:#0b1713;--surface:#12241d;--surface2:#1a3026;--line:#30483b;--ink:#f4f0e5;--muted:#aab9ad;--gold:#e7c47a;--green:#9bc5a6;--red:#dc796c;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background:radial-gradient(ellipse at 50% -15%,#315c43 0,transparent 55%)}
+header{position:relative;border-bottom:1px solid var(--line);padding:22px 20px 18px;text-align:center;background:#0c1b15}
+.brand{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700}.brandmark{font-size:23px;margin-bottom:5px}h1{font:normal clamp(30px,7vw,44px)/1.08 var(--serif);letter-spacing:.01em;margin:7px 0 5px}.subtitle{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.wrap{width:min(100% - 28px,680px);margin:24px auto 50px;position:relative}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase}.live{display:inline-flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#83bc91;box-shadow:0 0 10px #83bc91}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:22px;margin:14px 0;box-shadow:0 14px 38px #0002}.kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800}.panel h2{font:normal 25px/1.2 var(--serif);margin:7px 0 10px}.muted{color:var(--muted)}.small{font-size:13px}.field-label{display:block;font-size:12px;color:var(--muted);margin:18px 0 6px}
+input{width:100%;padding:14px 13px;background:#0a1812;border:1px solid #40594a;border-radius:8px;color:var(--ink);font:inherit;font-size:16px;outline:none}input:focus{border-color:var(--gold);box-shadow:0 0 0 2px #e7c47a22}
+button{font:inherit;cursor:pointer}.btn{border:1px solid transparent;border-radius:8px;min-height:46px;padding:11px 17px;font-weight:750;letter-spacing:.02em}.btn-primary{background:var(--gold);color:#1b241c}.btn-secondary{background:var(--surface2);border-color:var(--line);color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}.wide{width:100%;margin-top:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.stat{background:#0d1d16;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.stat span{display:block;font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}.stat strong{display:block;font:normal 25px var(--serif);color:var(--gold);margin-top:3px}
+.progress{height:4px;background:#26382e;border-radius:5px;overflow:hidden;margin-top:12px}.progress>i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.stephead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.stepno{font-size:11px;color:var(--gold);letter-spacing:.16em;text-transform:uppercase}.stepcount{font-size:12px;color:var(--muted)}
+.task-title{font:normal clamp(26px,6vw,34px)/1.12 var(--serif);margin:8px 0 12px}.task-copy{color:var(--muted);margin:0 0 20px}.puzzle{background:#0b1913;border:1px solid var(--line);border-radius:10px;padding:17px;margin:18px 0}.puzzle strong{display:block;margin-bottom:10px}.options{display:grid;gap:8px;margin-top:12px}.option{width:100%;text-align:left;padding:12px 13px;border-radius:8px;background:#172a20;color:var(--ink);border:1px solid #3b5143}.option.selected{border-color:var(--gold);background:#302c1d}.option:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.feedback{min-height:24px;font-size:13px;margin:12px 0 0}.good{color:var(--green)}.bad{color:#f29a8e}.task-actions{display:flex;gap:9px;flex-wrap:wrap}.task-actions .btn-primary{flex:1}
+.notice{border-left:2px solid var(--gold);padding:4px 0 4px 13px;color:var(--muted);font-size:13px;margin:18px 0}
+.complete{text-align:center;padding:28px 20px}.complete .symbol{font-size:43px}.complete h2{font:normal 30px var(--serif);color:var(--gold)}.hidden{display:none!important}
+.grinch-toast{position:fixed;z-index:10;inset:0;background:#020805df;display:none;align-items:center;justify-content:center;padding:20px}.grinch-toast.show{display:flex}.grinch-card{width:min(100%,430px);background:#201714;border:1px solid #9b5c45;border-radius:14px;padding:25px;box-shadow:0 20px 70px #0009}.grinch-card .kicker{color:#e69a7c}.grinch-card h2{font:normal 29px var(--serif);color:#f2c1a9}.grinch-card p{color:#e6d6cc}
+footer{text-align:center;color:#75877b;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:20px}
+@media(min-width:560px){.wrap{margin-top:34px}.panel{padding:27px}.stats{gap:14px}}
+</style>
+</head>
+<body>
+<header><div class="brandmark">✳</div><div class="brand">North Pole Emergency Network</div><h1>Santa NAV-COM</h1><div class="subtitle">Sleigh navigation & delivery control</div></header>
+<main class="wrap">
+<div class="topline"><span class="live"><i class="dot"></i> Team terminal</span><span id="missionTag">Awaiting crew</span></div>
+<section id="registration" class="panel">
+<div class="kicker">Mission authorisation · 01</div><h2>Identify your crew</h2>
+<p class="muted">Santa's navigation network has been compromised. Register your team before beginning the recovery sequence.</p>
+<label class="field-label" for="teamName">TEAM NAME</label><input id="teamName" maxlength="32" autocomplete="off" placeholder="Enter your team name">
+<button class="btn btn-primary wide" id="beginBtn">Register team & begin <span aria-hidden="true">→</span></button>
+<p class="small muted">One phone per team. Keep this page open until your mission is complete.</p>
+</section>
+<section id="mission" class="hidden">
+<div class="stats"><div class="stat"><span>Mission clock</span><strong id="timer">25:00</strong></div><div class="stat"><span>Systems online</span><strong id="count">0 / 4</strong></div></div>
+<div class="progress"><i id="progressBar"></i></div>
+<section class="panel" id="taskPanel">
+<div class="stephead"><span class="stepno" id="stepNo">System 01</span><span class="stepcount" id="stepCount">01 of 04</span></div>
+<h2 class="task-title" id="taskTitle"></h2><p class="task-copy" id="taskIntro"></p>
+<div class="puzzle" id="puzzle"></div>
+<div id="feedback" class="feedback" aria-live="polite"></div>
+<div class="task-actions"><button class="btn btn-primary" id="submitBtn">Submit repair</button><button class="btn btn-secondary" id="hintBtn">Request hint −10 pts</button></div>
+<div class="notice" id="hintText">Complete the repair to bring this system back online. The next system will unlock automatically.</div>
+</section>
+</section>
+<section id="complete" class="panel complete hidden"><div class="symbol">🦌</div><div class="kicker">Signal reacquired</div><h2>Rudolph located</h2><p class="muted">All four navigation systems are restored. Your result is being sent to North Pole Command.</p><div class="stats"><div class="stat"><span>Final score</span><strong id="finalScore">0</strong></div><div class="stat"><span>Elapsed time</span><strong id="finalTime">00:00</strong></div></div><p id="sendStatus" class="small muted">Sending result…</p></section>
+<footer>North Pole Operations · NAV-COM / 2026</footer>
+</main>
+<div class="grinch-toast" id="grinchToast" role="alertdialog" aria-modal="true"><div class="grinch-card"><div class="kicker">Unauthorised transmission</div><h2>Grinch interference</h2><p id="grinchMessage"></p><button class="btn btn-primary wide" id="dismissGrinch">Restore connection</button></div></div>
 <script>
+const API="https://script.google.com/macros/s/AKfycbzncZ0IPmmfIE9JIyvSxkzrQt7a_SNb745pYhpWFjIC9RDwBeeovYxA1a3_GWutXlnX/exec";
+const KEY="SANTA-RESULTS-2026";
 const tasks=[
-{title:"GPS POSITIONING",intro:"The Grinch scrambled Santa's destination coordinates. Decode the message.",q:"A=1, B=2 ... Z=26. Decode: 14 – 15 – 18 – 20 – 8",type:"text",a:"north",hint:"Convert each number into its matching letter."},
-{title:"FLIGHT CONTROL",intro:"The flight computer has mixed up the take-off sequence. Put the commands in the correct order.",q:"Tap the commands in the correct order, first to last.",type:"order",opts:["TAKE OFF","CHECK ROUTE","START ENGINES"],a:["CHECK ROUTE","START ENGINES","TAKE OFF"],hint:"Check the route before starting engines; take off last."},
-{title:"PRESENT DATABASE",intro:"The Grinch corrupted the gift records. Match each recipient to the correct present.",q:"Choose the right gift for each recipient.",type:"match",pairs:[["A keen sailor",["A toy boat","A woolly hat","A football"],"A toy boat"],["Someone always cold",["A snorkel","A woolly hat","A kite"],"A woolly hat"],["A football fan",["A telescope","A football","A paintbrush"],"A football"]],hint:"Think about what each recipient would enjoy or need."},
-{title:"REINDEER TRACKING",intro:"One final security code is needed to reconnect the reindeer tracker.",q:"I have antlers, pull Santa's sleigh, and my name has 7 letters. What am I?",type:"text",a:"reindeer",hint:"Name the animal that pulls Santa's sleigh."}];
-let solved=[false,false,false,false],idx=-1,order=[],matches={},seconds=1500,clock=null,locationText="Proceed to the pre-arranged Rudolph search area. Ask the elves for the final clue.";
-const el=id=>document.getElementById(id);
-function render(){el("modules").innerHTML=tasks.map((t,i)=>'<button class="module '+(solved[i]?'done':'')+'" '+(solved[i]?'disabled':'onclick="openTask('+i+')"')+'><span class="eyebrow">'+(solved[i]?'✓ RESTORED':'SYSTEM 0'+(i+1))+'</span><b>'+['📍 ','🛷 ','🎁 ','🦌 '][i]+t.title+'</b><small>'+(solved[i]?'System online':'Tap to repair')+'</small></button>').join("");let n=solved.filter(Boolean).length,p=n*25;el("count").textContent=n+" / 4";el("pct").textContent=p+"%";el("bar").style.width=p+"%";if(n===4){el("final").classList.remove("hidden");el("finalText").textContent=locationText}}
-function start(){if(clock)return;clock=setInterval(()=>{if(seconds>0)seconds--;let m=Math.floor(seconds/60),s=seconds%60;el("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");if(!seconds){clearInterval(clock);clock=null;el("timer").style.color="#ff8c7d"}},1000)}
-function openTask(i){if(solved[i])return;start();idx=i;order=[];matches={};el("home").classList.add("hidden");el("challenge").classList.add("active");el("num").textContent="SYSTEM 0"+(i+1)+" • REPAIR REQUIRED";el("title").textContent=tasks[i].title;el("intro").textContent=tasks[i].intro;el("feedback").textContent="";el("feedback").className="feedback";el("submit").disabled=false;draw()}
-function draw(){let t=tasks[idx],h='<div class="card"><b>'+t.q+'</b>';if(t.type==="text")h+='<input id="answer" placeholder="Enter your answer" autocomplete="off">';if(t.type==="order")h+='<p id="sequence" class="muted">No commands selected</p>'+t.opts.map(x=>'<button class="choice" onclick="pickOrder(this,'+JSON.stringify(x)+')">'+x+'</button>').join("")+'<button class="secondary" onclick="order=[];draw()">Reset sequence</button>';if(t.type==="match")h+=t.pairs.map((p,i)=>'<p><b>'+p[0]+'</b></p>'+p[1].map(x=>'<button id="m'+i+'_'+p[1].indexOf(x)+'" class="choice" onclick="pickMatch('+i+','+JSON.stringify(x)+')">'+x+'</button>').join("")).join("");el("question").innerHTML=h+'</div>'}
-function pickOrder(b,x){if(order.includes(x))return;order.push(x);b.classList.add("selected");el("sequence").textContent=order.join(" → ")}
-function pickMatch(i,x){matches[i]=x;tasks[idx].pairs[i][1].forEach((o,j)=>el("m"+i+"_"+j).classList.toggle("selected",o===x))}
-function check(){let t=tasks[idx],ok=false;if(t.type==="text")ok=el("answer").value.trim().toLowerCase()===t.a;if(t.type==="order")ok=JSON.stringify(order)===JSON.stringify(t.a);if(t.type==="match")ok=t.pairs.every((p,i)=>matches[i]===p[2]);if(ok){solved[idx]=true;el("feedback").textContent="✓ SYSTEM RESTORED. "+["GPS coordinates decoded.","Flight command sequence accepted.","Delivery records verified.","Rudolph's signal is now visible."][idx];el("feedback").className="feedback good";el("submit").disabled=true;render();setTimeout(home,1800)}else{el("feedback").textContent="Not quite. The system is still damaged. Check your answer and try again.";el("feedback").className="feedback bad"}}
-function hint(){el("feedback").textContent="ELF TECH SUPPORT: "+tasks[idx].hint;el("feedback").className="feedback"}
-function home(){el("challenge").classList.remove("active");el("home").classList.remove("hidden");idx=-1}
-function modal(h){el("modalbox").innerHTML=h;el("modal").classList.add("show")}function closeModal(){el("modal").classList.remove("show")}
-let gc=0;function grinch(){let msgs=["I stole the elf's instruction manual. Think for yourselves!","Too much Christmas cheer detected. I am not impressed.","Rudolph? Never heard of him. Try somewhere cold...","Your progress is being watched. You will NEVER save Christmas!"];modal('<div class="eyebrow">⚠ UNAUTHORISED TRANSMISSION</div><h2 style="color:#ff9b8d">THE GRINCH HAS INTERFERED!</h2><p>'+msgs[gc++%msgs.length]+'</p><button class="danger" onclick="closeModal()">DISMISS</button>')}
-function help(){modal('<h2>📖 How to play</h2><p class="muted">Use one phone per team. Complete all four repair jobs in any order. Read each task, solve it together and submit the answer. Hints are available. The 25-minute countdown starts when the first repair is opened.</p><button class="primary" onclick="closeModal()">UNDERSTOOD</button>')}
-function staffLogin(){let pin=prompt("Elf staff PIN");if(pin!=="2412"){if(pin!==null)alert("Access denied. The Grinch is watching.");return}modal('<div class="eyebrow">ELF STAFF CONTROLS</div><h2>North Pole configuration</h2><p class="muted">Set the instruction shown after all four systems are restored.</p><textarea id="loc" rows="4"></textarea><div class="actions"><button class="primary" onclick="saveLocation()">SAVE</button><button class="secondary" onclick="closeModal()">CANCEL</button></div>');el("loc").value=locationText}
-function saveLocation(){locationText=el("loc").value.trim()||locationText;render();closeModal();alert("Rudolph recovery instruction saved on this device.")}
-render();
+{title:"GPS positioning",intro:"The Grinch scrambled Santa's destination coordinates. Decode the navigation message to restore the North Pole route.",question:"A = 1, B = 2 … Z = 26. Decode this sequence:",type:"text",prompt:"14 – 15 – 18 – 20 – 8",answer:"north",hint:"Convert each number into its matching letter."},
+{title:"Flight control",intro:"The flight computer has lost its launch protocol. Re-enter the three commands in the correct sequence.",question:"Select the commands in the correct order, one at a time:",type:"order",options:["Take off","Check route","Start engines"],answer:["Check route","Start engines","Take off"],hint:"Check the route before starting the engines. Take off last."},
+{title:"Present database",intro:"The delivery records have been scrambled. Restore the correct gift allocation for each recipient.",question:"Match each recipient with the appropriate present:",type:"match",pairs:[["A keen sailor",["A toy boat","A woolly hat","A football"],"A toy boat"],["Someone always cold",["A telescope","A woolly hat","A kite"],"A woolly hat"],["A football fan",["A paintbrush","A football","A snorkel"],"A football"]],answer:null,hint:"Think about what each recipient would enjoy or need."},
+{title:"Reindeer tracking",intro:"The final tracker is locked behind a simple identification check. Reconnect the reindeer signal.",question:"I have antlers, pull Santa's sleigh and my name has seven letters. What am I?",type:"text",prompt:"Enter the animal's name",answer:"reindeer",hint:"It's the animal at the front of Santa's sleigh."}
+];
+let team="",step=0,order=[],matches={},hints=0,score=0,startedAt=0,timerId=null,grinchSeen=0,grinchPoll=null;
+const $=id=>document.getElementById(id);
+function elapsed(){return startedAt?Math.floor((Date.now()-startedAt)/1000):0}
+function clockText(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function renderTask(){
+ const t=tasks[step];order=[];matches={};
+ $("stepNo").textContent="System 0"+(step+1);$("stepCount").textContent=String(step+1).padStart(2,"0")+" of 04";
+ $("taskTitle").textContent=t.title;$("taskIntro").textContent=t.intro;$("feedback").textContent="";$("feedback").className="feedback";
+ $("hintText").textContent="Complete this repair to unlock the next system. The sequence is fixed; you cannot skip ahead.";
+ let html="<strong>"+t.question+"</strong>";
+ if(t.type==="text")html+='<div class="small muted">'+t.prompt+'</div><input id="answer" autocomplete="off" placeholder="Enter your answer">';
+ if(t.type==="order")html+='<div class="small muted" id="sequence">No commands entered yet</div><div class="options">'+t.options.map(x=>'<button class="option" data-order="'+x+'">'+x+'</button>').join("")+'</div><button class="btn btn-secondary" id="resetOrder" style="margin-top:10px">Reset sequence</button>';
+ if(t.type==="match")html+=t.pairs.map((p,i)=>'<div style="margin-top:15px"><div class="small muted">'+p[0]+'</div><div class="options">'+p[1].map(x=>'<button class="option" data-match="'+i+'" data-value="'+x+'">'+x+'</button>').join("")+'</div></div>').join("");
+ $("puzzle").innerHTML=html;
+ $("puzzle").querySelectorAll("[data-order]").forEach(b=>b.addEventListener("click",()=>{if(order.includes(b.dataset.order))return;order.push(b.dataset.order);b.classList.add("selected");$("sequence").textContent=order.join("  →  ")}));
+ $("puzzle").querySelectorAll("[data-match]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.match);matches[i]=b.dataset.value;$("puzzle").querySelectorAll('[data-match="'+i+'"]').forEach(x=>x.classList.toggle("selected",x===b))}));
+ const reset=$("resetOrder");if(reset)reset.addEventListener("click",()=>{order=[];$("puzzle").querySelectorAll("[data-order]").forEach(b=>b.classList.remove("selected"));$("sequence").textContent="No commands entered yet"});
+}
+function updateStats(){const remaining=Math.max(0,1500-elapsed());$("timer").textContent=clockText(remaining);$("count").textContent=step+" / 4";$("progressBar").style.width=(step*25)+"%";if(remaining===0)$("timer").style.color="var(--red)"}
+function begin(){
+ const value=$("teamName").value.trim();if(!value){$("teamName").focus();return}
+ team=value.slice(0,32);startedAt=Date.now();$("registration").classList.add("hidden");$("mission").classList.remove("hidden");$("missionTag").textContent=team;renderTask();updateStats();timerId=setInterval(updateStats,1000);startGrinchPolling();
+}
+function check(){
+ const t=tasks[step];let ok=false;
+ if(t.type==="text")ok=$("answer").value.trim().toLowerCase()===t.answer;
+ if(t.type==="order")ok=JSON.stringify(order)===JSON.stringify(t.answer);
+ if(t.type==="match")ok=t.pairs.every((p,i)=>matches[i]===p[2]);
+ if(!ok){$("feedback").textContent="Not accepted. Check the information and try again.";$("feedback").className="feedback bad";return}
+ score+=100;$("feedback").textContent="System restored. Moving to the next operation…";$("feedback").className="feedback good";
+ $("submitBtn").disabled=true;$("hintBtn").disabled=true;
+ setTimeout(()=>{step++;if(step===4)finish();else{updateStats();renderTask();$("submitBtn").disabled=false;$("hintBtn").disabled=false}},900);
+}
+function requestHint(){if($("hintBtn").disabled)return;hints++;score=Math.max(0,score-10);$("hintText").textContent="ELF TECH SUPPORT: "+tasks[step].hint;$("hintBtn").disabled=true}
+function finish(){
+ clearInterval(timerId);score+=100;const total=Math.max(0,score);$("mission").classList.add("hidden");$("complete").classList.remove("hidden");$("finalScore").textContent=total+" pts";$("finalTime").textContent=clockText(elapsed());$("sendStatus").textContent="Sending result to North Pole Command…";
+ const payload={key:KEY,team:team,points:total,completed:4,elapsed:elapsed(),finished:new Date().toISOString()};
+ fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).then(()=>$("sendStatus").textContent="Submission sent. Ask staff to confirm your place on the leaderboard.").catch(()=>$("sendStatus").textContent="Could not send automatically. Tell staff your team name, score and time.");
+}
+function jsonp(params,callback){const cb="navcom_"+Date.now()+"_"+Math.floor(Math.random()*100000);const s=document.createElement("script");const q=new URLSearchParams({...params,callback:cb});window[cb]=data=>{try{callback(data)}finally{delete window[cb];s.remove()}};s.onerror=()=>{delete window[cb];s.remove()};s.src=API+"?"+q.toString();document.body.appendChild(s)}
+function startGrinchPolling(){if(grinchPoll)return;grinchPoll=setInterval(()=>jsonp({key:KEY,mode:"grinch",since:grinchSeen},data=>{if(data&&data.event&&Number(data.event.id)>grinchSeen){grinchSeen=Number(data.event.id);$("grinchMessage").textContent=data.event.message||"The Grinch has disrupted the navigation network."; $("grinchToast").classList.add("show")}}),3500)}
+$("beginBtn").addEventListener("click",begin);$("teamName").addEventListener("keydown",e=>{if(e.key==="Enter")begin()});$("submitBtn").addEventListener("click",check);$("hintBtn").addEventListener("click",requestHint);$("dismissGrinch").addEventListener("click",()=>$("grinchToast").classList.remove("show"));
 </script></body></html>
