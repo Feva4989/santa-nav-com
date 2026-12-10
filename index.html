@@ -61,7 +61,7 @@ const tasks=[
 {title:"Present database",intro:"The delivery records have been scrambled. Restore the correct gift allocation for each recipient.",question:"Match each recipient with the appropriate present:",type:"match",pairs:[["A keen sailor",["A toy boat","A woolly hat","A football"],"A toy boat"],["Someone always cold",["A telescope","A woolly hat","A kite"],"A woolly hat"],["A football fan",["A paintbrush","A football","A snorkel"],"A football"]],answer:null,hint:"Think about what each recipient would enjoy or need."},
 {title:"Reindeer tracking",intro:"The final tracker is locked behind a simple identification check. Reconnect the reindeer signal.",question:"I have antlers, pull Santa's sleigh and my name has seven letters. What am I?",type:"text",prompt:"Enter the animal's name",answer:"reindeer",hint:"It's the animal at the front of Santa's sleigh."}
 ];
-let team="",step=0,order=[],matches={},hints=0,score=0,startedAt=0,timerId=null,grinchSeen=0,grinchPoll=null;
+let team="",step=0,order=[],matches={},hints=0,score=0,startedAt=0,timerId=null,grinchSeen=Date.now(),grinchPoll=null;
 const $=id=>document.getElementById(id);
 function elapsed(){return startedAt?Math.floor((Date.now()-startedAt)/1000):0}
 function clockText(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
