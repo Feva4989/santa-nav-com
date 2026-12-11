@@ -82,9 +82,9 @@ const systems=[
 ]}
 ];
 const finalTask={title:"Final override: Operation Sleighfall",intro:"All four systems have returned a recovery token. The Grinch has scrambled the override sequence. Use the instruction below to rebuild Santa's flight plan.",question:"Enter the four tokens in this exact system order: FLIGHT CONTROL → REINDEER TRACKING → GPS & NAVIGATION → PRESENT DATABASE.",prompt:"Use the tokens recovered from the four systems. Separate them with hyphens.",type:"text",answer:"STAR-SLEIGH-NORTH-2026",hint:"Your four tokens are STAR, SLEIGH, NORTH and 2026. The requested order is flight, reindeer, GPS, database."};
-let team="",step=0,order=[],score=0,startedAt=0,timerId=null,grinchSeen=Date.now(),grinchPoll=null,stageHints=new Set(),attempts=0,blockedUntil=0,tokens={};
+let team="",step=0,order=[],score=0,startedAt=0,timerId=null,grinchSeen=Date.now(),grinchPoll=null,stageHints=new Set(),attempts=0,blockedUntil=0,tokens={},timePenalty=0,sabotageLockUntil=0;
 const $=id=>document.getElementById(id);
-function elapsed(){return startedAt?Math.floor((Date.now()-startedAt)/1000):0}
+function elapsed(){return startedAt?Math.floor((Date.now()-startedAt)/1000)+timePenalty:0}
 function clockText(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function current(){if(step===16)return finalTask;return systems[Math.floor(step/4)].stages[step%4]}
 function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
@@ -107,7 +107,8 @@ function updateStats(){
  const remaining=Math.max(0,1500-elapsed());$("timer").textContent=clockText(remaining);$("count").textContent=Math.min(16,step)+" / 16";$("progressBar").style.width=(step/17*100)+"%";
  $("timer").style.color=remaining===0?"var(--red)":"var(--gold)";
  if(blockedUntil>Date.now()){$("submitBtn").disabled=true;$("feedback").textContent="Grinch firewall active. Retry in "+Math.ceil((blockedUntil-Date.now())/1000)+" seconds.";$("feedback").className="feedback bad"}
- else if($("submitBtn").disabled&&step<17&&!$("feedback").classList.contains("good"))$("submitBtn").disabled=false;
+ else if(sabotageLockUntil>Date.now()){$("submitBtn").disabled=true;$("hintBtn").disabled=true;$("feedback").textContent="GRINCH SABOTAGE: controls frozen for "+Math.ceil((sabotageLockUntil-Date.now())/1000)+" seconds.";$("feedback").className="feedback bad"}
+ else if(!$("feedback").classList.contains("good")){$("submitBtn").disabled=false;$("hintBtn").disabled=stageHints.has(step)}
 }
 function begin(){
  const value=$("teamName").value.trim();if(!value){$("teamName").focus();return}
@@ -139,7 +140,7 @@ function check(){
  setTimeout(()=>{if(step===16)finish();else{step++;renderTask()}},1100);
 }
 function requestHint(){
- if(stageHints.has(step))return;stageHints.add(step);score=Math.max(0,score-10);$("hintText").textContent="ELF TECH SUPPORT: "+current().hint;$("hintBtn").disabled=true;
+ if(stageHints.has(step)||sabotageLockUntil>Date.now())return;stageHints.add(step);score=Math.max(0,score-10);$("hintText").textContent="ELF TECH SUPPORT: "+current().hint;$("hintBtn").disabled=true;
 }
 function finish(){
  clearInterval(timerId);const total=Math.max(0,Math.min(500,score));$("mission").classList.add("hidden");$("complete").classList.remove("hidden");$("finalScore").textContent=total+" pts";$("finalTime").textContent=clockText(elapsed());$("sendStatus").textContent="Sending result to North Pole Command…";
@@ -148,6 +149,19 @@ function finish(){
 }
 function jsonp(params,callback,onerror){const cb="navcom_"+Date.now()+"_"+Math.floor(Math.random()*100000);const s=document.createElement("script");let done=false;const clean=()=>{if(done)return;done=true;clearTimeout(timer);delete window[cb];s.remove()};const timer=setTimeout(()=>{clean();if(onerror)onerror()},8000);window[cb]=data=>{clean();callback(data)};s.onerror=()=>{clean();if(onerror)onerror()};const q=new URLSearchParams({...params,callback:cb});s.src=API+"?"+q.toString();document.body.appendChild(s)}
 function verifySubmission(payload,attempt){$("sendStatus").textContent="Checking that North Pole Command saved your result…";jsonp({key:KEY,mode:"results"},data=>{const saved=(data.results||[]).find(r=>r.submissionId===payload.submissionId);if(saved){$("sendStatus").textContent="Result confirmed on the staff leaderboard."}else if(attempt<6){setTimeout(()=>verifySubmission(payload,attempt+1),1200)}else{$("sendStatus").textContent="We couldn't confirm the save. Show staff this result: "+payload.team+" · "+payload.points+" points · "+clockText(payload.elapsed)}},()=>{if(attempt<6)setTimeout(()=>verifySubmission(payload,attempt+1),1200);else $("sendStatus").textContent="Command server did not confirm the save. Show staff your team name, score and time."})}
-function startGrinchPolling(){if(grinchPoll)return;grinchPoll=setInterval(()=>jsonp({key:KEY,mode:"grinch",since:grinchSeen},data=>{if(data&&data.event&&Number(data.event.id)>grinchSeen){grinchSeen=Number(data.event.id);$("grinchMessage").textContent=data.event.message||"The Grinch has disrupted the navigation network.";$("grinchToast").classList.add("show")}}),3500)}
+function applySabotage(event){
+ const mode=event.sabotage||"none";
+ if(mode==="freeze"){
+  sabotageLockUntil=Math.max(sabotageLockUntil,Date.now()+12000);
+  $("submitBtn").disabled=true;$("hintBtn").disabled=true;
+  const tick=()=>{if(sabotageLockUntil>Date.now()){updateStats();setTimeout(tick,500)}else updateStats()};tick();
+ }else if(mode==="time"){
+  timePenalty+=30;updateStats();
+ }else if(mode==="scramble"){
+  const list=$("puzzle .options");
+  if(list){const buttons=Array.from(list.children);for(let i=buttons.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[buttons[i],buttons[j]]=[buttons[j],buttons[i]]}buttons.forEach(b=>list.append(b))}
+ }
+}
+function startGrinchPolling(){if(grinchPoll)return;grinchPoll=setInterval(()=>jsonp({key:KEY,mode:"grinch",since:grinchSeen},data=>{if(data&&data.event&&Number(data.event.id)>grinchSeen){grinchSeen=Number(data.event.id);applySabotage(data.event);$("grinchMessage").textContent=(data.event.message||"The Grinch has disrupted the navigation network.")+({freeze:" Your controls are frozen for 12 seconds.",time:" The Grinch has stolen 30 seconds from your clock.",scramble:" Your answer controls have been scrambled."}[data.event.sabotage]||"");$("grinchToast").classList.add("show")}}),3500)}
 $("beginBtn").addEventListener("click",begin);$("teamName").addEventListener("keydown",e=>{if(e.key==="Enter")begin()});$("submitBtn").addEventListener("click",check);$("hintBtn").addEventListener("click",requestHint);$("dismissGrinch").addEventListener("click",()=>$("grinchToast").classList.remove("show"));
 </script></body></html>
