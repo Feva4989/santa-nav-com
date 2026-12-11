@@ -26,18 +26,18 @@ footer{text-align:center;color:#75877b;font-size:11px;letter-spacing:.12em;text-
 </style>
 </head>
 <body>
-<header><div class="brandmark">✳</div><div class="brand">North Pole Emergency Network</div><h1>Santa NAV-COM</h1><div class="subtitle">Sleigh navigation & delivery control</div></header>
+<header><div class="brandmark">✳</div><div class="brand">North Pole Emergency Network</div><h1>Santa NAV-COM</h1><div class="subtitle">OPERATION SLEIGHFALL · 16 STAGES + FINAL OVERRIDE</div></header>
 <main class="wrap">
 <div class="topline"><span class="live"><i class="dot"></i> Team terminal</span><span id="missionTag">Awaiting crew</span></div>
 <section id="registration" class="panel">
 <div class="kicker">Mission authorisation · 01</div><h2>Identify your crew</h2>
-<p class="muted">Santa's navigation network has been compromised. Register your team before beginning the recovery sequence.</p>
+<p class="muted">Santa's navigation network has been compromised. Register your crew for a 17-part expert recovery mission.</p>
 <label class="field-label" for="teamName">TEAM NAME</label><input id="teamName" maxlength="32" autocomplete="off" placeholder="Enter your team name">
 <button class="btn btn-primary wide" id="beginBtn">Register team & begin <span aria-hidden="true">→</span></button>
 <p class="small muted">One phone per team. Keep this page open until your mission is complete.</p>
 </section>
 <section id="mission" class="hidden">
-<div class="stats"><div class="stat"><span>Mission clock</span><strong id="timer">25:00</strong></div><div class="stat"><span>Systems online</span><strong id="count">0 / 4</strong></div></div>
+<div class="stats"><div class="stat"><span>Mission clock</span><strong id="timer">25:00</strong></div><div class="stat"><span>Systems restored</span><strong id="count">0 / 4</strong></div></div>
 <div class="progress"><i id="progressBar"></i></div>
 <section class="panel" id="taskPanel">
 <div class="stephead"><span class="stepno" id="stepNo">System 01</span><span class="stepcount" id="stepCount">01 of 04</span></div>
@@ -45,7 +45,7 @@ footer{text-align:center;color:#75877b;font-size:11px;letter-spacing:.12em;text-
 <div class="puzzle" id="puzzle"></div>
 <div id="feedback" class="feedback" aria-live="polite"></div>
 <div class="task-actions"><button class="btn btn-primary" id="submitBtn">Submit repair</button><button class="btn btn-secondary" id="hintBtn">Request hint −10 pts</button></div>
-<div class="notice" id="hintText">Complete the repair to bring this system back online. The next system will unlock automatically.</div>
+<div class="notice" id="hintText">Solve all four linked stages in each system, then complete the final override.</div>
 </section>
 </section>
 <section id="complete" class="panel complete hidden"><div class="symbol">🦌</div><div class="kicker">Signal reacquired</div><h2>Rudolph located</h2><p class="muted">All four navigation systems are restored. Your result is being sent to North Pole Command.</p><div class="stats"><div class="stat"><span>Final score</span><strong id="finalScore">0</strong></div><div class="stat"><span>Elapsed time</span><strong id="finalTime">00:00</strong></div></div><p id="sendStatus" class="small muted">Sending result…</p></section>
@@ -55,55 +55,99 @@ footer{text-align:center;color:#75877b;font-size:11px;letter-spacing:.12em;text-
 <script>
 const API="https://script.google.com/macros/s/AKfycbzncZ0IPmmfIE9JIyvSxkzrQt7a_SNb745pYhpWFjIC9RDwBeeovYxA1a3_GWutXlnX/exec";
 const KEY="SANTA-RESULTS-2026";
-const tasks=[
-{title:"GPS positioning",intro:"The Grinch scrambled Santa's destination coordinates. Decode the navigation message to restore the North Pole route.",question:"A = 1, B = 2 … Z = 26. Decode this sequence:",type:"text",prompt:"14 – 15 – 18 – 20 – 8",answer:"north",hint:"Convert each number into its matching letter."},
-{title:"Flight control",intro:"The flight computer has lost its launch protocol. Re-enter the three commands in the correct sequence.",question:"Select the commands in the correct order, one at a time:",type:"order",options:["Take off","Check route","Start engines"],answer:["Check route","Start engines","Take off"],hint:"Check the route before starting the engines. Take off last."},
-{title:"Present database",intro:"The delivery records have been scrambled. Restore the correct gift allocation for each recipient.",question:"Match each recipient with the appropriate present:",type:"match",pairs:[["A keen sailor",["A toy boat","A woolly hat","A football"],"A toy boat"],["Someone always cold",["A telescope","A woolly hat","A kite"],"A woolly hat"],["A football fan",["A paintbrush","A football","A snorkel"],"A football"]],answer:null,hint:"Think about what each recipient would enjoy or need."},
-{title:"Reindeer tracking",intro:"The final tracker is locked behind a simple identification check. Reconnect the reindeer signal.",question:"I have antlers, pull Santa's sleigh and my name has seven letters. What am I?",type:"text",prompt:"Enter the animal's name",answer:"reindeer",hint:"It's the animal at the front of Santa's sleigh."}
+const systems=[
+{name:"GPS & navigation",intro:"The crash beacon is buried under false coordinates. Work through the intercept, map route and location evidence. Record the recovery token.",token:"NORTH",stages:[
+{title:"Intercepted cipher",question:"The Grinch advanced every letter by three places. Reverse the shift and decode the beacon word.",prompt:"SLQH",type:"text",answer:"PINE",hint:"To reverse a +3 Caesar shift, move each letter three places backwards."},
+{title:"Dead-reckoning route",question:"Santa's last confirmed position was B2. The sleigh travelled 3 squares east, then 2 squares north. What is the final grid reference?",prompt:"Columns run A–H west to east. Rows increase northwards. Enter the grid reference.",type:"text",answer:"E4",hint:"Move from B to E, then from row 2 to row 4."},
+{title:"Crash-site elimination",question:"Only one candidate fits every clue: it is not on row 7, lies east of column C, and is in woodland. Which site is correct?",prompt:"PINE: E4, woodland. LAKE: E7, open water. TOWER: B4, built-up area.",type:"choice",options:["PINE","LAKE","TOWER"],answer:"PINE",hint:"The lake is on row 7; the tower is west of column C."},
+{title:"Beacon bearing",question:"The recovery drone is at E4. The crash beacon is at G7. In which compass direction must the drone travel?",prompt:"Use the relative movement from the drone to the beacon.",type:"choice",options:["North-west","North-east","South-east","South-west"],answer:"North-east",hint:"The column increases (east) and the row increases (north)."}
+]},
+{name:"Flight control",intro:"The flight computer is damaged. Diagnose the telemetry, calculate the fuel reserve and rebuild the launch sequence.",token:"STAR",stages:[
+{title:"Telemetry diagnosis",question:"One subsystem is outside its safe operating range. Identify the faulty component.",prompt:"FUEL PRESSURE: 18 psi (safe 40–55) · ENGINE TEMP: 92°C (safe 80–110) · BUS VOLTAGE: 28 V (safe 24–30) · ROTOR RPM: 2,200 (safe 2,100–2,300).",type:"choice",options:["Fuel pump","Cooling system","Power bus","Rotor controller"],answer:"Fuel pump",hint:"Only one reading is outside its stated safe range. Match that reading to its subsystem."},
+{title:"Emergency fuel calculation",question:"The tank contains 640 units. The three flight legs require 145, 160 and 155 units. Santa must keep a reserve of 120 units. How many usable units remain after the route and reserve?",prompt:"Show the remaining usable fuel as a whole number.",type:"text",answer:"60",hint:"Add the three legs first, then subtract that total and the reserve from 640."},
+{title:"Restart sequence",question:"Put the four launch actions in the only safe order. Select each action once.",prompt:"Tap the actions in order. The sequence should finish with the brake released.",type:"order",options:["Release brake","Prime fuel line","Ignite engines","Open intake valve"],answer:["Open intake valve","Prime fuel line","Ignite engines","Release brake"],hint:"Airflow first, fuel preparation second, ignition third; release the brake last."},
+{title:"Flight-computer checksum",question:"The four healthy channels report 17, 23, 8 and 12. The flight computer checksum is half their total. What checksum should be entered?",prompt:"Calculate (17 + 23 + 8 + 12) ÷ 2.",type:"text",answer:"30",hint:"The readings total 60. The checksum is half of that."}
+]},
+{name:"Present database",intro:"The Grinch corrupted the manifest. Cross-reference recipient records, verify parcel checksums and reconstruct the delivery order.",token:"2026",stages:[
+{title:"Recipient cross-reference",question:"Which parcel belongs to Ava? Ava lives at an even-numbered house, has a blue tag and her parcel weighs 2 kg.",prompt:"P-14: blue tag, 2 kg, house 12 · P-22: green tag, 2 kg, house 8 · P-31: blue tag, 3 kg, house 15.",type:"choice",options:["P-14","P-22","P-31"],answer:"P-14",hint:"Ava's parcel must satisfy all three facts, not just one or two."},
+{title:"Address verification",question:"The P-14 delivery address is house 12. The address register lists Holly at 12, Ben at 18 and Mia at 21. Who should receive P-14?",prompt:"Use the parcel ID from the previous investigation and match its registered address.",type:"text",answer:"HOLLY",hint:"P-14 was recorded for house 12. Find the name registered to house 12."},
+{title:"Checksum tampering",question:"Each parcel ID has three payload digits and a final check digit. Add the first three digits and take the final digit of the sum. Which record has an invalid check digit?",prompt:"4824 · 3158 · 7265. Check each final digit against the rule.",type:"choice",options:["4824","3158","7265"],answer:"3158",hint:"482 gives 4+8+2=14, so its check digit is 4. Apply the same rule to the others."},
+{title:"Restore delivery order",question:"Four parcels must be loaded in order. P-09 must be before P-14; P-14 must be before P-22; P-22 must be before P-31. Enter the complete sequence.",prompt:"Tap each parcel once, from first loaded to last loaded.",type:"order",options:["P-31","P-14","P-09","P-22"],answer:["P-09","P-14","P-22","P-31"],hint:"The clues form one continuous chain: 09 before 14 before 22 before 31."}
+]},
+{name:"Reindeer tracking",intro:"Several tracking signals are spoofed. Use formation logic, sensor tolerances and a radio intercept to identify the genuine team.",token:"SLEIGH",stages:[
+{title:"Formation logic",question:"Four reindeer occupy positions 1–4. Comet is ahead of Vixen. Vixen is ahead of Dasher. Dasher is ahead of Blitzen. Which reindeer is in position 3?",prompt:"Position 1 is the front of the formation.",type:"choice",options:["Comet","Vixen","Dasher","Blitzen"],answer:"Dasher",hint:"Write the four names in the exact order implied by the three clues."},
+{title:"Spoofed transponder",question:"Genuine reindeer signals must show a speed of 20–35 and temperature from −15° to −5°. Which signal is impossible and therefore fake?",prompt:"SIGNAL A: speed 28, temp −9° · SIGNAL B: speed 62, temp −8° · SIGNAL C: speed 31, temp −12°.",type:"choice",options:["Signal A","Signal B","Signal C"],answer:"Signal B",hint:"Check both readings against the permitted ranges. One speed is far outside the limit."},
+{title:"Radio intercept",question:"The intercepted Morse message reads: ... / .-.. / . / .. / --. / .... . Decode the six letters.",prompt:"Morse alphabet: ... = S, .-.. = L, . = E, .. = I, --. = G, .... = H.",type:"text",answer:"SLEIGH",hint:"Read each slash-separated Morse group as one letter, in order."},
+{title:"Rebuild formation",question:"Restore the four-reindeer formation. Comet must lead; Vixen follows Comet; Dasher follows Vixen; Blitzen is last.",prompt:"Tap the names in front-to-back order. This final order unlocks the tracking token.",type:"order",options:["Blitzen","Dasher","Comet","Vixen"],answer:["Comet","Vixen","Dasher","Blitzen"],hint:"The constraints already describe the order from front to back."}
+]}
 ];
-let team="",step=0,order=[],matches={},hints=0,score=0,startedAt=0,timerId=null,grinchSeen=Date.now(),grinchPoll=null;
+const finalTask={title:"Final override: Operation Sleighfall",intro:"All four systems have returned a recovery token. The Grinch has scrambled the override sequence. Use the instruction below to rebuild Santa's flight plan.",question:"Enter the four tokens in this exact system order: FLIGHT CONTROL → REINDEER TRACKING → GPS & NAVIGATION → PRESENT DATABASE.",prompt:"Use the tokens recovered from the four systems. Separate them with hyphens.",type:"text",answer:"STAR-SLEIGH-NORTH-2026",hint:"Your four tokens are STAR, SLEIGH, NORTH and 2026. The requested order is flight, reindeer, GPS, database."};
+let team="",step=0,order=[],score=0,startedAt=0,timerId=null,grinchSeen=Date.now(),grinchPoll=null,stageHints=new Set(),attempts=0,blockedUntil=0,tokens={};
 const $=id=>document.getElementById(id);
 function elapsed(){return startedAt?Math.floor((Date.now()-startedAt)/1000):0}
 function clockText(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function current(){if(step===16)return finalTask;return systems[Math.floor(step/4)].stages[step%4]}
+function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 function renderTask(){
- const t=tasks[step];order=[];matches={};
- $("stepNo").textContent="System 0"+(step+1);$("stepCount").textContent=String(step+1).padStart(2,"0")+" of 04";
+ const t=current();order=[];attempts=0;blockedUntil=0;
+ const isFinal=step===16,sysIndex=Math.floor(step/4),stageIndex=step%4;
+ $("stepNo").textContent=isFinal?"FINAL OVERRIDE":"SYSTEM 0"+(sysIndex+1)+" · "+systems[sysIndex].name.toUpperCase();
+ $("stepCount").textContent=isFinal?"17 OF 17":"STAGE "+(stageIndex+1)+" OF 4";
  $("taskTitle").textContent=t.title;$("taskIntro").textContent=t.intro;$("feedback").textContent="";$("feedback").className="feedback";
- $("hintText").textContent="Complete this repair to unlock the next system. The sequence is fixed; you cannot skip ahead.";
- let html="<strong>"+t.question+"</strong>";
- if(t.type==="text")html+='<div class="small muted">'+t.prompt+'</div><input id="answer" autocomplete="off" placeholder="Enter your answer">';
- if(t.type==="order")html+='<div class="small muted" id="sequence">No commands entered yet</div><div class="options">'+t.options.map(x=>'<button class="option" data-order="'+x+'">'+x+'</button>').join("")+'</div><button class="btn btn-secondary" id="resetOrder" style="margin-top:10px">Reset sequence</button>';
- if(t.type==="match")html+=t.pairs.map((p,i)=>'<div style="margin-top:15px"><div class="small muted">'+p[0]+'</div><div class="options">'+p[1].map(x=>'<button class="option" data-match="'+i+'" data-value="'+x+'">'+x+'</button>').join("")+'</div></div>').join("");
- $("puzzle").innerHTML=html;
- $("puzzle").querySelectorAll("[data-order]").forEach(b=>b.addEventListener("click",()=>{if(order.includes(b.dataset.order))return;order.push(b.dataset.order);b.classList.add("selected");$("sequence").textContent=order.join("  →  ")}));
- $("puzzle").querySelectorAll("[data-match]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.match);matches[i]=b.dataset.value;$("puzzle").querySelectorAll('[data-match="'+i+'"]').forEach(x=>x.classList.toggle("selected",x===b))}));
- const reset=$("resetOrder");if(reset)reset.addEventListener("click",()=>{order=[];$("puzzle").querySelectorAll("[data-order]").forEach(b=>b.classList.remove("selected"));$("sequence").textContent="No commands entered yet"});
+ $("hintText").textContent=isFinal?"Combine the four recovered system tokens. The final override is worth 100 points.":"Each stage is worth 25 points. Four stages restore one system and reveal its recovery token.";
+ const puzzle=$("puzzle");puzzle.replaceChildren();puzzle.append(node("strong","",t.question));puzzle.append(node("p","small muted",t.prompt));
+ if(t.type==="text"){const input=node("input");input.id="answer";input.autocomplete="off";input.placeholder="Enter decoded answer";input.setAttribute("aria-label","Your answer");puzzle.append(input)}
+ if(t.type==="choice"){const list=node("div","options");t.options.forEach(value=>{const b=node("button","option",value);b.type="button";b.dataset.value=value;b.addEventListener("click",()=>{list.querySelectorAll(".option").forEach(x=>x.classList.toggle("selected",x===b));list.dataset.answer=value});list.append(b)});puzzle.append(list)}
+ if(t.type==="order"){const list=node("div","options"),sequence=node("div","small muted","Sequence: —");sequence.id="sequence";t.options.forEach(value=>{const b=node("button","option",value);b.type="button";b.addEventListener("click",()=>{if(order.includes(value)||order.length===t.answer.length)return;order.push(value);b.classList.add("selected");sequence.textContent="Sequence: "+order.join(" → ")});list.append(b)});const reset=node("button","btn btn-secondary","Reset sequence");reset.type="button";reset.style.marginTop="10px";reset.addEventListener("click",()=>{order=[];list.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));sequence.textContent="Sequence: —"});puzzle.append(sequence,list,reset)}
+ $("submitBtn").textContent=isFinal?"Transmit override":"Submit stage";
+ $("submitBtn").disabled=false;$("hintBtn").disabled=stageHints.has(step);
+ updateStats();
 }
-function updateStats(){const remaining=Math.max(0,1500-elapsed());$("timer").textContent=clockText(remaining);$("count").textContent=step+" / 4";$("progressBar").style.width=(step*25)+"%";if(remaining===0)$("timer").style.color="var(--red)"}
+function updateStats(){
+ const remaining=Math.max(0,1500-elapsed());$("timer").textContent=clockText(remaining);$("count").textContent=Math.min(4,Math.floor(step/4))+" / 4";$("progressBar").style.width=(step/17*100)+"%";
+ $("timer").style.color=remaining===0?"var(--red)":"var(--gold)";
+ if(blockedUntil>Date.now()){$("submitBtn").disabled=true;$("feedback").textContent="Grinch firewall active. Retry in "+Math.ceil((blockedUntil-Date.now())/1000)+" seconds.";$("feedback").className="feedback bad"}
+ else if($("submitBtn").disabled&&step<17&&!$("feedback").classList.contains("good"))$("submitBtn").disabled=false;
+}
 function begin(){
  const value=$("teamName").value.trim();if(!value){$("teamName").focus();return}
- team=value.slice(0,32);startedAt=Date.now();$("registration").classList.add("hidden");$("mission").classList.remove("hidden");$("missionTag").textContent=team;renderTask();updateStats();timerId=setInterval(updateStats,1000);startGrinchPolling();
+ team=value.slice(0,32);startedAt=Date.now();$("registration").classList.add("hidden");$("mission").classList.remove("hidden");$("missionTag").textContent=team;renderTask();timerId=setInterval(updateStats,500);startGrinchPolling();
 }
 function check(){
- const t=tasks[step];let ok=false;
- if(t.type==="text")ok=$("answer").value.trim().toLowerCase()===t.answer;
- if(t.type==="order")ok=JSON.stringify(order)===JSON.stringify(t.answer);
- if(t.type==="match")ok=t.pairs.every((p,i)=>matches[i]===p[2]);
- if(!ok){$("feedback").textContent="Not accepted. Check the information and try again.";$("feedback").className="feedback bad";return}
- score+=100;$("feedback").textContent="System restored. Moving to the next operation…";$("feedback").className="feedback good";
- $("submitBtn").disabled=true;$("hintBtn").disabled=true;
- setTimeout(()=>{step++;if(step===4)finish();else{updateStats();renderTask();$("submitBtn").disabled=false;$("hintBtn").disabled=false}},900);
+ if(blockedUntil>Date.now())return;
+ const t=current();let answer="";
+ if(t.type==="text")answer=$("answer").value.trim().toUpperCase().replace(/\s+/g,"");
+ if(t.type==="choice")answer=$("puzzle .options").dataset.answer||"";
+ if(t.type==="order")answer=JSON.stringify(order);
+ const expected=t.type==="order"?JSON.stringify(t.answer):String(t.answer).toUpperCase().replace(/\s+/g,"");
+ if(answer!==expected){
+  attempts++;$("feedback").textContent=attempts>=3?"Incorrect. Grinch firewall triggered — 15-second lockout.":"Incorrect. Re-check every clue; attempt "+attempts+" of 3 before a short lockout.";
+  $("feedback").className="feedback bad";
+  if(attempts>=3){blockedUntil=Date.now()+15000;$("submitBtn").disabled=true}
+  return;
+ }
+ if(step<16){
+  score+=25;
+  const sysIndex=Math.floor(step/4),stageIndex=step%4;
+  $("feedback").textContent="Stage cleared · +25 points.";
+  if(stageIndex===3){tokens[systems[sysIndex].name]=systems[sysIndex].token;$("feedback").textContent="SYSTEM RESTORED · "+systems[sysIndex].name+" token recovered: "+systems[sysIndex].token}
+ }else{
+  score+=100;
+  $("feedback").textContent="OVERRIDE ACCEPTED · +100 points. Santa's flight plan restored.";
+ }
+ $("feedback").className="feedback good";$("submitBtn").disabled=true;$("hintBtn").disabled=true;
+ setTimeout(()=>{if(step===16)finish();else{step++;renderTask()}},1100);
 }
-function requestHint(){if($("hintBtn").disabled)return;hints++;score=Math.max(0,score-10);$("hintText").textContent="ELF TECH SUPPORT: "+tasks[step].hint;$("hintBtn").disabled=true}
+function requestHint(){
+ if(stageHints.has(step))return;stageHints.add(step);score=Math.max(0,score-10);$("hintText").textContent="ELF TECH SUPPORT: "+current().hint;$("hintBtn").disabled=true;
+}
 function finish(){
- clearInterval(timerId);score+=100;const total=Math.max(0,score);$("mission").classList.add("hidden");$("complete").classList.remove("hidden");$("finalScore").textContent=total+" pts";$("finalTime").textContent=clockText(elapsed());$("sendStatus").textContent="Sending result to North Pole Command…";
+ clearInterval(timerId);const total=Math.max(0,Math.min(500,score));$("mission").classList.add("hidden");$("complete").classList.remove("hidden");$("finalScore").textContent=total+" pts";$("finalTime").textContent=clockText(elapsed());$("sendStatus").textContent="Sending result to North Pole Command…";
  const payload={key:KEY,team:team,points:total,completed:4,elapsed:elapsed(),finished:new Date().toISOString(),submissionId:"team-"+Date.now()+"-"+Math.floor(Math.random()*1000000)};
- fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
-   .then(()=>verifySubmission(payload,0))
-   .catch(()=>$("sendStatus").textContent="The result could not be sent. Tell staff your team name, score and time.");
+ fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).then(()=>verifySubmission(payload,0)).catch(()=>$("sendStatus").textContent="The result could not be sent. Tell staff your team name, score and time.");
 }
 function jsonp(params,callback,onerror){const cb="navcom_"+Date.now()+"_"+Math.floor(Math.random()*100000);const s=document.createElement("script");let done=false;const clean=()=>{if(done)return;done=true;clearTimeout(timer);delete window[cb];s.remove()};const timer=setTimeout(()=>{clean();if(onerror)onerror()},8000);window[cb]=data=>{clean();callback(data)};s.onerror=()=>{clean();if(onerror)onerror()};const q=new URLSearchParams({...params,callback:cb});s.src=API+"?"+q.toString();document.body.appendChild(s)}
-function verifySubmission(payload,attempt){$("sendStatus").textContent="Checking that North Pole Command saved your result…";jsonp({key:KEY,mode:"results"},data=>{const saved=(data.results||[]).find(r=>r.submissionId===payload.submissionId);if(saved){$("sendStatus").textContent="Result confirmed on the staff leaderboard."}else if(attempt<6){setTimeout(()=>verifySubmission(payload,attempt+1),1200)}else{$("sendStatus").textContent="We couldn't confirm the save. Show staff this result: "+payload.team+" · "+payload.points+" points · "+clockText(payload.elapsed)}} ,()=>{if(attempt<6)setTimeout(()=>verifySubmission(payload,attempt+1),1200);else $("sendStatus").textContent="Command server did not confirm the save. Show staff your team name, score and time."})}
-function startGrinchPolling(){if(grinchPoll)return;grinchPoll=setInterval(()=>jsonp({key:KEY,mode:"grinch",since:grinchSeen},data=>{if(data&&data.event&&Number(data.event.id)>grinchSeen){grinchSeen=Number(data.event.id);$("grinchMessage").textContent=data.event.message||"The Grinch has disrupted the navigation network."; $("grinchToast").classList.add("show")}}),3500)}
+function verifySubmission(payload,attempt){$("sendStatus").textContent="Checking that North Pole Command saved your result…";jsonp({key:KEY,mode:"results"},data=>{const saved=(data.results||[]).find(r=>r.submissionId===payload.submissionId);if(saved){$("sendStatus").textContent="Result confirmed on the staff leaderboard."}else if(attempt<6){setTimeout(()=>verifySubmission(payload,attempt+1),1200)}else{$("sendStatus").textContent="We couldn't confirm the save. Show staff this result: "+payload.team+" · "+payload.points+" points · "+clockText(payload.elapsed)}},()=>{if(attempt<6)setTimeout(()=>verifySubmission(payload,attempt+1),1200);else $("sendStatus").textContent="Command server did not confirm the save. Show staff your team name, score and time."})}
+function startGrinchPolling(){if(grinchPoll)return;grinchPoll=setInterval(()=>jsonp({key:KEY,mode:"grinch",since:grinchSeen},data=>{if(data&&data.event&&Number(data.event.id)>grinchSeen){grinchSeen=Number(data.event.id);$("grinchMessage").textContent=data.event.message||"The Grinch has disrupted the navigation network.";$("grinchToast").classList.add("show")}}),3500)}
 $("beginBtn").addEventListener("click",begin);$("teamName").addEventListener("keydown",e=>{if(e.key==="Enter")begin()});$("submitBtn").addEventListener("click",check);$("hintBtn").addEventListener("click",requestHint);$("dismissGrinch").addEventListener("click",()=>$("grinchToast").classList.remove("show"));
 </script></body></html>
