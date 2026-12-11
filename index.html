@@ -37,7 +37,7 @@ footer{text-align:center;color:#75877b;font-size:11px;letter-spacing:.12em;text-
 <p class="small muted">One phone per team. Keep this page open until your mission is complete.</p>
 </section>
 <section id="mission" class="hidden">
-<div class="stats"><div class="stat"><span>Mission clock</span><strong id="timer">25:00</strong></div><div class="stat"><span>Systems restored</span><strong id="count">0 / 4</strong></div></div>
+<div class="stats"><div class="stat"><span>Mission clock</span><strong id="timer">25:00</strong></div><div class="stat"><span>Stages completed</span><strong id="count">0 / 16</strong></div></div>
 <div class="progress"><i id="progressBar"></i></div>
 <section class="panel" id="taskPanel">
 <div class="stephead"><span class="stepno" id="stepNo">System 01</span><span class="stepcount" id="stepCount">01 of 04</span></div>
@@ -92,7 +92,7 @@ function renderTask(){
  const t=current();order=[];attempts=0;blockedUntil=0;
  const isFinal=step===16,sysIndex=Math.floor(step/4),stageIndex=step%4;
  $("stepNo").textContent=isFinal?"FINAL OVERRIDE":"SYSTEM 0"+(sysIndex+1)+" · "+systems[sysIndex].name.toUpperCase();
- $("stepCount").textContent=isFinal?"17 OF 17":"STAGE "+(stageIndex+1)+" OF 4";
+ $("stepCount").textContent=isFinal?"FINAL · 17 OF 17":"STAGE "+(step+1)+" OF 16";
  $("taskTitle").textContent=t.title;$("taskIntro").textContent=t.intro;$("feedback").textContent="";$("feedback").className="feedback";
  $("hintText").textContent=isFinal?"Combine the four recovered system tokens. The final override is worth 100 points.":"Each stage is worth 25 points. Four stages restore one system and reveal its recovery token.";
  const puzzle=$("puzzle");puzzle.replaceChildren();puzzle.append(node("strong","",t.question));puzzle.append(node("p","small muted",t.prompt));
@@ -104,7 +104,7 @@ function renderTask(){
  updateStats();
 }
 function updateStats(){
- const remaining=Math.max(0,1500-elapsed());$("timer").textContent=clockText(remaining);$("count").textContent=Math.min(4,Math.floor(step/4))+" / 4";$("progressBar").style.width=(step/17*100)+"%";
+ const remaining=Math.max(0,1500-elapsed());$("timer").textContent=clockText(remaining);$("count").textContent=Math.min(16,step)+" / 16";$("progressBar").style.width=(step/17*100)+"%";
  $("timer").style.color=remaining===0?"var(--red)":"var(--gold)";
  if(blockedUntil>Date.now()){$("submitBtn").disabled=true;$("feedback").textContent="Grinch firewall active. Retry in "+Math.ceil((blockedUntil-Date.now())/1000)+" seconds.";$("feedback").className="feedback bad"}
  else if($("submitBtn").disabled&&step<17&&!$("feedback").classList.contains("good"))$("submitBtn").disabled=false;
