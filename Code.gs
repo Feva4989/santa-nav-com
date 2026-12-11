@@ -13,7 +13,10 @@ function doPost(e) {
       const message = String(data.message || "").trim().slice(0, 300);
       const clientId = String(data.clientId || "").slice(0, 100);
       if (!message || !clientId) return json_({ ok: false, error: "Message and request ID required" });
-      const event = { id: Date.now(), message: message, clientId: clientId };
+      const allowed = ["freeze", "time", "scramble", "none"];
+      const requested = String(data.sabotage || "none");
+      const sabotage = allowed.indexOf(requested) >= 0 ? requested : "none";
+      const event = { id: Date.now(), message: message, clientId: clientId, sabotage: sabotage };
       PropertiesService.getScriptProperties().setProperty("GRINCH_EVENT", JSON.stringify(event));
       return json_({ ok: true, event: event });
     }
